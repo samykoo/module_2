@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masyu 퍼즐 게임</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 난이도 선택 화면 -->
+    <div id="difficulty-screen" class="screen">
+        <div class="container">
+            <h1>Masyu 퍼즐</h1>
+            <p class="description">
+                흰색 원과 검은색 원을 모두 지나가는 하나의 연속된 루프를 그리세요!
+            </p>
+
+            <div class="rules">
+                <h3>규칙</h3>
+                <ul>
+                    <li><span class="white-circle"></span> 흰색 원: 직진 통과, 직전/직후 중 한 곳에서 회전</li>
+                    <li><span class="black-circle"></span> 검은색 원: 회전 통과, 직전/직후 모두 직진</li>
+                </ul>
+            </div>
+
+            <div class="difficulty-buttons">
+                <button class="btn btn-easy" data-difficulty="easy">
+                    <span class="btn-title">초급</span>
+                    <span class="btn-desc">(<span id="easy-count">0</span>개 퍼즐)</span>
+                </button>
+                <button class="btn btn-medium" data-difficulty="medium">
+                    <span class="btn-title">중급</span>
+                    <span class="btn-desc">(<span id="medium-count">0</span>개 퍼즐)</span>
+                </button>
+                <button class="btn btn-hard" data-difficulty="hard">
+                    <span class="btn-title">상급</span>
+                    <span class="btn-desc">(<span id="hard-count">0</span>개 퍼즐)</span>
+                </button>
+            </div>
+
+            <button id="add-puzzle-btn" class="btn btn-add">+ 퍼즐 추가하기</button>
+        </div>
+    </div>
+
+    <!-- 퍼즐 편집 화면 -->
+    <div id="editor-screen" class="screen hidden">
+        <div class="container">
+            <h2>퍼즐 만들기</h2>
+
+            <div class="editor-form">
+                <div class="form-group">
+                    <label>난이도:</label>
+                    <select id="editor-difficulty">
+                        <option value="easy">초급</option>
+                        <option value="medium">중급</option>
+                        <option value="hard">상급</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>격자 크기:</label>
+                    <input type="number" id="editor-size" min="3" max="15" value="5">
+                    <span class="hint">3~15 사이의 숫자</span>
+                </div>
+
+                <button id="create-grid-btn" class="btn btn-primary">격자 생성</button>
+            </div>
+
+            <div id="editor-canvas-container" class="canvas-container hidden">
+                <p class="editor-hint">클릭: 빈칸 → 흰색 원 → 검은색 원 → 빈칸</p>
+                <canvas id="editor-canvas"></canvas>
+            </div>
+
+            <div class="editor-controls">
+                <button id="save-puzzle-btn" class="btn btn-primary" disabled>퍼즐 저장</button>
+                <button id="cancel-editor-btn" class="btn btn-secondary">취소</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 게임 화면 -->
+    <div id="game-screen" class="screen hidden">
+        <div class="game-container">
+            <div class="game-header">
+                <h2>Masyu 퍼즐 <span id="difficulty-label"></span></h2>
+                <button id="back-btn" class="btn btn-small">← 난이도 선택</button>
+            </div>
+
+            <div class="canvas-container">
+                <canvas id="game-canvas"></canvas>
+            </div>
+
+            <div class="controls">
+                <button id="undo-btn" class="btn btn-control" disabled>Undo</button>
+                <button id="redo-btn" class="btn btn-control" disabled>Redo</button>
+                <button id="check-btn" class="btn btn-control btn-primary">정답 체크</button>
+                <button id="reset-btn" class="btn btn-control btn-warning">리셋</button>
+            </div>
+
+            <div id="message" class="message"></div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
